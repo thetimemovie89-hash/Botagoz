@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Ботагөз ♡</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap');
+
+:root {
+ --cream:#f5eee3;
+ --paper:#fffaf2;
+ --wine:#641e32;
+ --gold:#bd9860;
+ --ink:#34252a;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--cream);
+ color:var(--ink);
+ font-family:Manrope,sans-serif;
+ overflow-x:hidden;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:35px 20px;
+ animation:appear .7s ease;
+}
+
+.screen.active{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ text-align:center;
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(15px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+h1,h2,h3{
+ font-family:"Cormorant Garamond",serif;
+ font-weight:500;
+}
+
+h1{
+ font-size:clamp(65px,12vw,110px);
+ line-height:.9;
+ color:var(--wine);
+}
+
+h2{
+ font-size:clamp(42px,8vw,66px);
+ color:var(--wine);
+ line-height:1;
+}
+
+.eyebrow{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:4px;
+ text-transform:uppercase;
+ margin-bottom:24px;
+}
+
+.subtitle{
+ font-size:13px;
+ color:#816c68;
+ line-height:2;
+ margin:25px auto;
+ max-width:400px;
+}
+
+.gold-line{
+ width:65px;
+ height:1px;
+ background:var(--gold);
+ margin:25px auto;
+}
+
+.btn{
+ background:var(--wine);
+ color:white;
+ border:1px solid var(--wine);
+ padding:16px 30px;
+ letter-spacing:2px;
+ font-size:10px;
+ text-transform:uppercase;
+ transition:.3s;
+ margin-top:15px;
+}
+
+.btn:hover{
+ background:var(--gold);
+ border-color:var(--gold);
+ transform:translateY(-3px);
+}
+
+.btn-outline{
+ background:transparent;
+ color:var(--wine);
+}
+
+.card{
+ background:var(--paper);
+ border:1px solid #e8d8c2;
+ width:min(100%,520px);
+ padding:clamp(25px,6vw,55px);
+ text-align:center;
+ box-shadow:0 20px 70px #63402b12;
+}
+
+.decor{
+ font-family:"Cormorant Garamond",serif;
+ font-size:70px;
+ color:var(--gold);
+ margin-bottom:5px;
+}
+
+.corner{
+ position:fixed;
+ width:80px;
+ height:80px;
+ border-color:#bd986080;
+ pointer-events:none;
+ z-index:5;
+}
+
+.top-left{top:15px;left:15px;border-top:1px solid;border-left:1px solid}
+.top-right{top:15px;right:15px;border-top:1px solid;border-right:1px solid}
+.bottom-left{bottom:15px;left:15px;border-bottom:1px solid;border-left:1px solid}
+.bottom-right{bottom:15px;right:15px;border-bottom:1px solid;border-right:1px solid}
+
+.progress-wrap{
+ width:min(100%,500px);
+ height:3px;
+ background:#e3d4c3;
+ margin:25px auto;
+}
+
+.progress{
+ height:100%;
+ width:0;
+ background:var(--wine);
+ transition:.4s;
+}
+
+.question-number{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:3px;
+ margin-bottom:20px;
+}
+
+.question{
+ font-family:"Cormorant Garamond",serif;
+ font-size:36px;
+ color:var(--wine);
+ margin-bottom:28px;
+}
+
+.answers{
+ display:grid;
+ gap:12px;
+ width:min(100%,450px);
+ margin:auto;
+}
+
+.answer{
+ padding:17px;
+ border:1px solid #e3d4c3;
+ background:transparent;
+ color:var(--ink);
+ font-size:13px;
+ transition:.25s;
+ text-align:left;
+}
+
+.answer:hover{
+ border-color:var(--gold);
+ background:#f5eadb;
+}
+
+.answer.correct{
+ background:#e5eadb;
+ border-color:#778b64;
+}
+
+.answer.wrong{
+ background:#f3e1e2;
+ border-color:#b86d75;
+}
+
+.feedback{
+ margin-top:20px;
+ font-size:12px;
+ color:var(--wine);
+ min-height:20px;
+}
+
+.story-text{
+ font-family:"Cormorant Garamond",serif;
+ font-size:28px;
+ line-height:1.5;
+ color:#63454a;
+ margin:25px 0;
+}
+
+.letter{
+ font-size:13px;
+ line-height:2.1;
+ text-align:left;
+ color:#685454;
+}
+
+.letter p{margin-bottom:15px}
+
+.final-heart{
+ font-size:55px;
+ margin:20px;
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 50%{transform:scale(1.2)}
+}
+
+.stars{
+ color:var(--gold);
+ letter-spacing:10px;
+ font-size:17px;
+ margin:20px;
+}
+
+.footer{
+ color:#a18a7b;
+ font-size:9px;
+ letter-spacing:3px;
+ margin-top:35px;
+}
+
+#confetti{
+ position:fixed;
+ inset:0;
+ pointer-events:none;
+ z-index:10;
+}
+
+@media(max-width:500px){
+ .corner{width:45px;height:45px}
+ .question{font-size:30px}
+ .screen{padding:25px 17px}
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="corner top-left"></div>
+<div class="corner top-right"></div>
+<div class="corner bottom-left"></div>
+<div class="corner bottom-right"></div>
+
+<div id="app">
+
+<!-- ГЛАВНАЯ -->
+
+<section class="screen active" id="intro">
+ <div class="eyebrow">Особенный день · Особенная девушка</div>
+ <div class="decor">✧</div>
+ <h1>Ботагөз</h1>
+ <div class="gold-line"></div>
+
+ <p class="subtitle">
+ Некоторые люди заслуживают чего-то большего,
+ чем обычные поздравления.
+ Этот маленький сайт создан специально для тебя.
+ </p>
+
+ <button class="btn" onclick="start()">
+ Начать путешествие
+ </button>
+
+ <div class="footer">СОЗДАНО С ТЕПЛОМ · 2026</div>
+</section>
+
+<!-- ГЛАВА 1 -->
+
+<section class="screen" id="chapter1">
+ <div class="card">
+  <div class="eyebrow">Глава первая · Начало</div>
+  <div class="decor">01</div>
+  <h2>Маленький<br>сюрприз</h2>
+  <div class="gold-line"></div>
+
+  <p class="subtitle">
+  Прежде чем увидеть главный сюрприз,
+  тебе предстоит пройти небольшой квест.
+  Готова?
+  </p>
+
+  <button class="btn" onclick="startQuiz()">
+ Начать квест
+ </button>
+ </div>
+</section>
+
+<!-- КВЕСТ -->
+
+<section class="screen" id="quiz">
+ <div class="eyebrow">Квест для Ботагөз</div>
+
+ <div class="question-number" id="qNumber">
+ ВОПРОС 01 / 10
+ </div>
+
+ <div class="progress-wrap">
+  <div class="progress" id="progress"></div>
+ </div>
+
+ <div class="card">
+  <div class="decor">✧</div>
+  <h2 class="question" id="question"></h2>
+
+  <div class="answers" id="answers"></div>
+  <div class="feedback" id="feedback"></div>
+ </div>
+
+ <div class="footer">МАЛЕНЬКОЕ ПРИКЛЮЧЕНИЕ ДЛЯ ТЕБЯ</div>
+</section>
+
+<!-- ГЛАВА 2 -->
+
+<section class="screen" id="chapter2">
+ <div class="card">
+  <div class="eyebrow">Глава вторая · Ты справилась</div>
+  <div class="decor">02</div>
+  <h2>Прекрасно!</h2>
+
+  <div class="stars">✦ ✧ ✦</div>
+
+  <p class="subtitle">
+  Ты прошла испытание!
+  Но впереди тебя ждёт кое-что ещё.
+  </p>
+
+  <button class="btn" onclick="show('chapter3')">
+ Продолжить
+ </button>
+ </div>
+</section>
+
+<!-- ГЛАВА 3 -->
+
+<section class="screen" id="chapter3">
+ <div class="card">
+  <div class="eyebrow">Глава третья · Напоминание</div>
+  <div class="decor">03</div>
+  <h2>Ты особенная.</h2>
+
+  <div class="gold-line"></div>
+
+  <p class="story-text">
+  Мир наполнен обычными моментами.
+  Но некоторые люди делают их незабываемыми.
+  </p>
+
+  <p class="subtitle">
+  Пусть эта страница напоминает тебе,
+  что ты заслуживаешь счастья, заботы
+  и самых прекрасных воспоминаний.
+  </p>
+
+  <button class="btn" onclick="show('letter')">
+ Открыть письмо
+ </button>
+ </div>
+</section>
+
+<!-- ПИСЬМО -->
+
+<section class="screen" id="letter">
+ <div class="card">
+  <div class="eyebrow">Несколько слов для тебя</div>
+  <h2>Дорогая Ботагөз,</h2>
+
+  <div class="gold-line"></div>
+
+  <div class="letter">
+   <p>
+   Пусть твоя жизнь всегда будет наполнена
+   поводами для улыбки, искренними людьми
+   и моментами, которые хочется вспоминать.
+   </p>
+
+   <p>
+   Пусть каждый новый год приближает тебя
+   к мечтам. Желаю тебе смелости,
+   вдохновения и уверенности в себе.
+   </p>
+
+   <p>
+   Никогда не переставай быть собой.
+   Пусть впереди будет много счастливых
+   событий и приятных неожиданностей.
+   </p>
+
+   <p>
+   Ты заслуживаешь всего самого прекрасного!
+   </p>
+
+   <p>
+   <strong>С самыми тёплыми пожеланиями ♡</strong>
+   </p>
+  </div>
+
+  <button class="btn" onclick="show('final')">
+ Последний сюрприз
+ </button>
+ </div>
+</section>
+
+<!-- ФИНАЛ -->
+
+<section class="screen" id="final">
+ <div class="eyebrow">Последняя глава</div>
+
+ <div class="final-heart">♡</div>
+
+ <h2>С днём рождения!</h2>
+
+ <h1 style="font-size:76px;margin-top:15px">
+ Ботагөз
+ </h1>
+
+ <div class="gold-line"></div>
+
+ <p class="story-text">
+ Пусть начинается твоя самая прекрасная глава!
+ </p>
+
+ <p class="subtitle">
+ Желаю тебе счастья, исполнения желаний,
+ настоящей дружбы, любви и незабываемых
+ приключений.
+ Пусть каждый день приносит что-то хорошее!
+ </p>
+
+ <div class="stars">✦ ✧ ✦ ✧ ✦</div>
+
+ <button class="btn" onclick="celebrate()">
+ Праздновать!
+ </button>
+
+ <button class="btn btn-outline" onclick="restart()">
+ Начать сначала
+ </button>
+
+ <div class="footer">С ЛЮБОВЬЮ · ДЛЯ БОТАГӨЗ</div>
+</section>
+
+</div>
+
+<script>
+
+// ==================================
+// ВОПРОСЫ
+// Можно менять вопросы и ответы.
+// correctIndex — номер правильного ответа.
+// Нумерация начинается с нуля.
+// ==================================
+
+const questions = [
+
+{
+q:"Какой вечер можно назвать идеальным?",
+a:["Уютный вечер с фильмом","Большая вечеринка","Прогулка","Спонтанное путешествие"],
+correctIndex:0
+},
+{
+q:"Какой подарок самый душевный?",
+a:["Письмо от сердца","Украшение","Путешествие","Коробка сладостей"],
+correctIndex:0
+},
+{
+q:"Какую музыку хочется слушать?",
+a:["Поп","R&B","Классику","Всё по настроению"],
+correctIndex:3
+},
+{
+q:"Какие выходные самые лучшие?",
+a:["Путешествие","Домашний отдых","Встреча с друзьями","Прогулка по городу"],
+correctIndex:2
+},
+{
+q:"Какое время года самое атмосферное?",
+a:["Весна","Лето","Осень","Зима"],
+correctIndex:1
+},
+{
+q:"Какой напиток выбрать?",
+a:["Кофе","Чай","Сок","Горячий шоколад"],
+correctIndex:1
+},
+{
+q:"Что делает день незабываемым?",
+a:["Хорошие люди","Неожиданные сюрпризы","Красивые места","Всё вместе"],
+correctIndex:3
+},
+{
+q:"Куда хотелось бы отправиться?",
+a:["Париж","Италия","Мальдивы","Япония"],
+correctIndex:0
+},
+{
+q:"Что действительно ценно?",
+a:["Время","Деньги","Слава","Дорогие вещи"],
+correctIndex:0
+},
+{
+q:"Какие цветы особенно красивые?",
+a:["Розы","Пионы","Тюльпаны","Гортензии"],
+correctIndex:1
+},
+{
+q:"Какой отдых лучше?",
+a:["На море","В большом городе","В горах","Путешествие на машине"],
+correctIndex:0
+},
+{
+q:"Что может поднять настроение?",
+a:["Доброе сообщение","Неожиданный подарок","Смешное воспоминание","Всё перечисленное"],
+correctIndex:3
+},
+{
+q:"Какой цвет выглядит элегантнее?",
+a:["Бордовый","Чёрный","Молочный","Розовый"],
+correctIndex:0
+},
+{
+q:"Какая дружба самая ценная?",
+a:["Искренняя","Весёлая","Поддерживающая","Всё вместе"],
+correctIndex:3
+},
+{
+q:"Какой десерт выбрать?",
+a:["Чизкейк","Шоколадный торт","Мороженое","Тирамису"],
+correctIndex:3
+},
+{
+q:"Какое качество важнее всего?",
+a:["Доброта","Уверенность","Честность","Чувство юмора"],
+correctIndex:0
+},
+{
+q:"Что звучит интереснее?",
+a:["Новое приключение","Шопинг","Спокойный вечер","Праздник"],
+correctIndex:0
+},
+{
+q:"Чего никогда не должно не хватать в жизни?",
+a:["Любви","Смеха","Надежды","Всего этого"],
+correctIndex:3
+},
+{
+q:"Какой сюрприз на день рождения лучше?",
+a:["Вечеринка","Личный подарок","Путешествие","Что-то неожиданное"],
+correctIndex:3
+},
+{
+q:"И самое главное: чего ты заслуживаешь?",
+a:["Счастья","Успеха","Красивых воспоминаний","Всего самого прекрасного"],
+correctIndex:3
+}
+
+];
+
+// ==================================
+// МЕХАНИКА КВЕСТА
+// ==================================
+
+let selected=[];
+let current=0;
+let score=0;
+let locked=false;
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function start(){
+ show('chapter1');
+}
+
+function startQuiz(){
+ selected=[...questions]
+  .sort(()=>Math.random()-.5)
+  .slice(0,10);
+
+ current=0;
+ score=0;
+
+ show('quiz');
+ renderQuestion();
+}
+
+function renderQuestion(){
+
+ locked=false;
+
+ const item=selected[current];
+
+ document.getElementById('qNumber').textContent=
+ `ВОПРОС ${String(current+1).padStart(2,'0')} / 10`;
+
+ document.getElementById('progress').style.width=
+ (current/10*100)+'%';
+
+ document.getElementById('question').textContent=item.q;
+
+ document.getElementById('feedback').textContent='';
+
+ const container=document.getElementById('answers');
+ container.innerHTML='';
+
+ item.a.forEach((answer,index)=>{
+
+  const button=document.createElement('button');
+  button.className='answer';
+  button.textContent=answer;
+
+  button.onclick=()=>chooseAnswer(index,button);
+
+  container.appendChild(button);
+
+ });
+}
+
+function chooseAnswer(index,button){
+
+ if(locked)return;
+
+ const item=selected[current];
+
+ if(index===item.correctIndex){
+
+  locked=true;
+  score++;
+
+  button.classList.add('correct');
+
+  document.getElementById('feedback').textContent=
+  '✦ Правильно! Отличный выбор!';
+
+  setTimeout(nextQuestion,900);
+
+ }else{
+
+  button.classList.add('wrong');
+
+  document.getElementById('feedback').textContent=
+  'Попробуй ещё раз! У тебя получится ♡';
+
+  setTimeout(()=>{
+   button.classList.remove('wrong');
+   document.getElementById('feedback').textContent='';
+  },1000);
+
+ }
+}
+
+function nextQuestion(){
+
+ current++;
+
+ if(current>=10){
+  document.getElementById('progress').style.width='100%';
+  show('chapter2');
+ }else{
+  renderQuestion();
+ }
+}
+
+function restart(){
+ current=0;
+ score=0;
+ show('intro');
+}
+
+// ==================================
+// ПРАЗДНИЧНЫЙ ЭФФЕКТ
+// ==================================
+
+function celebrate(){
+
+ const canvas=document.getElementById('confetti');
+ const ctx=canvas.getContext('2d');
+
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+
+ const particles=Array.from({length:180},()=>({
+  x:Math.random()*canvas.width,
+  y:-Math.random()*canvas.height,
+  size:Math.random()*6+3,
+  speed:Math.random()*4+2,
+  drift:Math.random()*3-1.5,
+  rotation:Math.random()*6,
+  color:['#641e32','#bd9860','#d8b98c','#fffaf2','#8d4050'][Math.floor(Math.random()*5)]
+ }));
+
+ let frame=0;
+
+ function animate(){
+
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+
+  particles.forEach(p=>{
+   p.y+=p.speed;
+   p.x+=p.drift;
+   p.rotation+=.04;
+
+   ctx.save();
+   ctx.translate(p.x,p.y);
+   ctx.rotate(p.rotation);
+   ctx.fillStyle=p.color;
+   ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+   ctx.restore();
+  });
+
+  frame++;
+
+  if(frame<180){
+   requestAnimationFrame(animate);
+  }else{
+   ctx.clearRect(0,0,canvas.width,canvas.height);
+  }
+ }
+
+ animate();
+}
+
+</script>
+
+</body>
+</html>
